@@ -1,0 +1,8 @@
+name = "invitebloom"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-12-08"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "invitebloom-db"
+database_id = "c5c53d1a-470e-4ff5-b38b-333e6ffb4b62"

@@ -1,0 +1,7 @@
+{
+  "name": "invitebloom-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"deploy": "wrangler pages deploy public --project-name invitebloom"},
+  "devDependencies": {"wrangler": "^4.0.0"}
+}
