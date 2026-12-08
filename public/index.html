@@ -1,142 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wedding Invitation Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIC INVITES — Invitations that unfold</title>
+<meta name="theme-color" content="#3b0718">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#26352f;--muted:#738078;--paper:#fffdf8;--green:#6e8b78;--line:#e7e9e3;--gold:#c39b55}
-*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line);padding:17px 26px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.brand{font-family:Georgia,serif;font-size:23px;letter-spacing:.3px}.brand span{color:var(--green)}
-header small{color:var(--muted)}.wrap{max-width:1450px;margin:auto;padding:22px;display:grid;grid-template-columns:390px 1fr;gap:22px}
-.panel,.preview-shell{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #24352b0a}
-.panel{padding:20px;height:max-content}.panel h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
-label{display:block;font-size:12px;font-weight:700;color:#56645c;margin:12px 0 5px}
-input,textarea,select{width:100%;padding:10px 11px;border:1px solid #dfe5de;border-radius:9px;background:#fff;font:inherit;color:var(--ink);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #6e8b781a}
-textarea{min-height:66px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-button{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#edf2ed;color:#405348}button.dark{background:#293b32}button.danger{background:#fff0ed;color:#a34c3e}
-button:hover{filter:brightness(.97)}.clientrow{display:flex;gap:8px;align-items:center;margin:10px 0}.clientrow select{flex:1}
-.preview-shell{padding:18px;min-height:780px}.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.preview-top strong{font-size:14px}.preview-top span{font-size:12px;color:var(--muted)}
-.invite{min-height:720px;position:relative;overflow:hidden;border-radius:13px;background:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;padding:44px 22px}
-.invite:before,.invite:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #b9c7b7;border-radius:50%;opacity:.55}
-.invite:before{top:-180px;left:-120px}.invite:after{bottom:-190px;right:-130px}
-.inner{max-width:560px;position:relative;z-index:1}.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:11px;color:var(--green)}
-.names{font:clamp(42px,6vw,72px)/1.05 Georgia,serif;color:#506d59;margin:22px 0 15px}
-.amp{color:var(--gold);font-style:italic}.rule{width:75px;height:1px;background:var(--gold);margin:22px auto}
-.invite p{color:#65736a}.date{font:22px Georgia,serif;color:#526c59;margin:15px 0}.details{margin-top:28px;font-size:13px;line-height:1.9}
-.photo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 4px 18px #24352b20;margin:18px auto 4px;display:none}
-
-/* Three genuinely different invitation art directions */
-.invite{transition:background .45s ease,border-color .45s ease}
-.tem-green{background:linear-gradient(150deg,#eaf1e8 0%,#fffdf8 42%,#f1f5ed 100%);border:10px double #9caf9b}
-.tem-green:before,.tem-green:after{width:310px;height:310px;border:1px solid #8ba48d;border-radius:48% 52% 45% 55%;opacity:.65;transform:rotate(35deg)}
-.tem-green:before{top:-210px;left:-145px;box-shadow:18px 18px 0 -7px #fffdf8,36px 36px 0 -16px #8ba48d}
-.tem-green:after{bottom:-210px;right:-145px;box-shadow:-18px -18px 0 -7px #fffdf8,-36px -36px 0 -16px #8ba48d}
-.tem-green .inner{padding:34px 24px;border-top:1px solid #9caf9b;border-bottom:1px solid #9caf9b}
-.tem-green .names{color:#365b45;text-shadow:0 2px 0 #fff;font-size:clamp(48px,6vw,78px)}
-.tem-green .eyebrow{color:#52775b}.tem-green .rule{height:2px;background:#9caf78}
-.tem-green .details{padding:18px;border:1px solid #c7d4c3;background:#ffffff80}
-.tem-scratch{background:radial-gradient(circle at 50% 42%,#fffdf5 0 34%,transparent 35%),linear-gradient(135deg,#f7e6c4,#fff9ec 45%,#ead5ad);border:14px solid #b58a48;outline:2px solid #b58a48;outline-offset:-22px}
-.tem-scratch:before,.tem-scratch:after{width:190px;height:190px;border:3px double #b58a48;border-radius:8px;opacity:.85;transform:rotate(45deg)}
-.tem-scratch:before{top:-105px;left:-105px;box-shadow:0 0 0 12px #fff8e8,0 0 0 14px #b58a48}
-.tem-scratch:after{bottom:-105px;right:-105px;box-shadow:0 0 0 12px #fff8e8,0 0 0 14px #b58a48}
-.tem-scratch .inner{padding:38px 28px;border:1px solid #c6a46c;background:#fffaf0df;box-shadow:0 12px 35px #77501c18}
-.tem-scratch .names{color:#805522;font:clamp(42px,5.5vw,68px)/1.05 Georgia,serif;text-shadow:1px 1px #fff}
-.tem-scratch .eyebrow{color:#9c7135;letter-spacing:5px}.tem-scratch .rule{height:2px;background:linear-gradient(90deg,transparent,#b58a48,transparent);width:120px}
-.tem-scratch .date{color:#805522}.tem-scratch .details{border-top:1px solid #d8bd8d;border-bottom:1px solid #d8bd8d;padding:18px}
-.tem-floral{background:radial-gradient(ellipse at 8% 8%,#f5cbd7 0 4%,transparent 24%),radial-gradient(ellipse at 92% 92%,#f3c8d5 0 5%,transparent 26%),linear-gradient(145deg,#fff0f4,#fffafd 48%,#f9e8ee);border:1px solid #e8b9c8}
-.tem-floral:before,.tem-floral:after{width:250px;height:250px;border:0;border-radius:50%;opacity:.55;background:repeating-radial-gradient(ellipse at center,#d98ba4 0 2px,transparent 3px 16px);}
-.tem-floral:before{top:-150px;left:-115px;transform:rotate(28deg)}.tem-floral:after{bottom:-150px;right:-115px;transform:rotate(-28deg)}
-.tem-floral .inner{padding:30px 26px;background:#fff9fbd9;border-radius:48% 48% 12px 12px;border:1px solid #edc8d3;box-shadow:0 12px 35px #a65e7812}
-.tem-floral .names{color:#a04f70;font:italic clamp(46px,6vw,74px)/1.08 Georgia,serif}
-.tem-floral .eyebrow{color:#b36b87;letter-spacing:3px}.tem-floral .amp{color:#c77d9a}.tem-floral .rule{background:#d99bb0;width:100px}
-.tem-floral .details{background:#fff0f4;padding:18px;border-radius:50px;color:#89566b}
-.invite .photo{animation:photoIn .8s ease both}
-@keyframes photoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:no-preference){.tem-green .inner{animation:softRise .8s ease both}.tem-scratch .inner{animation:goldReveal .9s ease both}.tem-floral .inner{animation:petalReveal 1s ease both}}
-@keyframes softRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes goldReveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@keyframes petalReveal{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26352f;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.2s;pointer-events:none;z-index:10}
-.note{font-size:11px;color:var(--muted);margin-top:12px}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;padding:12px}.panel{order:2}.preview-shell{order:1}.invite{min-height:650px}header{padding:14px}}
-</style></head>
+:root{--maroon:#3b0718;--wine:#4b1023;--wine2:#5a192e;--gold:#d4af62;--gold2:#e9c879;--cream:#f5e8d7;--muted:#cdbcae;--line:rgba(212,175,98,.23);--panel:#260d15}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--maroon);color:var(--cream);font:14px/1.6 Montserrat,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(35,7,16,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{font:600 27px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:2px;color:var(--gold2);text-decoration:none}.brand span{color:var(--cream)}.nav{display:flex;gap:26px;align-items:center}.nav button{background:none;border:0;color:var(--muted);font-size:12px;letter-spacing:1px}.nav button:hover{color:var(--gold2)}
+.page{display:none}.page.active{display:block}.hero{min-height:590px;padding:90px clamp(22px,7vw,110px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;background:radial-gradient(ellipse at 78% 55%,#743c2a66,transparent 43%),linear-gradient(110deg,#18090a,#2a100f 55%,#3b1b16)}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase}.hero h1{font:400 clamp(48px,6.2vw,86px)/.98 "Cormorant Garamond",Georgia,serif;margin:22px 0;color:var(--cream);max-width:690px}.hero h1 em,.section-title em{color:var(--gold2);font-weight:400}.hero p{font:400 19px/1.6 "Cormorant Garamond",Georgia,serif;color:#d6c2b2;max-width:510px;margin:22px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:1px solid var(--gold);border-radius:999px;padding:13px 25px;background:linear-gradient(135deg,#e6c46c,#c99b38);color:#28130d;font-weight:700;font-size:12px;letter-spacing:.3px;box-shadow:0 5px 22px #d4af6230}.btn.ghost{background:transparent;color:var(--cream);box-shadow:none;border-color:#8e755d}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hero-art{height:390px;position:relative;display:flex;align-items:center;justify-content:center;perspective:1000px}.invite-card{position:absolute;width:min(220px,42%);height:340px;border-radius:20px;border:1px solid #d4af6280;box-shadow:0 24px 50px #0008;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font:italic 25px "Cormorant Garamond",serif}.invite-card small{display:block;font:9px Montserrat;letter-spacing:2px;color:var(--gold)}.invite-card.back{transform:translateX(-145px) rotate(-12deg);background:linear-gradient(145deg,#6a2436,#230d17)}.invite-card.mid{transform:translateX(-5px) rotate(-2deg);background:linear-gradient(145deg,#f2e4ce,#d5b78a);color:#4b1023}.invite-card.front{transform:translateX(135px) rotate(10deg);background:linear-gradient(145deg,#7a3a4a,#3b0718);color:#f6e8d7}.invite-card.front:after,.invite-card.mid:after{content:"";position:absolute;inset:12px;border:1px solid #d4af6290;border-radius:13px}
+.section{padding:76px clamp(20px,5vw,76px);max-width:1500px;margin:auto}.section-head{margin-bottom:32px}.section-title{font:400 clamp(42px,5vw,65px)/1 "Cormorant Garamond",Georgia,serif;margin:12px 0;color:var(--cream)}.section-copy{color:var(--muted);font-size:13px}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.category-card,.template-card{background:linear-gradient(145deg,#4b1023,#2b1018);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.35s;cursor:pointer}.category-card:hover,.template-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 38px #10050a66}
+.category-art{height:220px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#a76d4b66,transparent 50%),linear-gradient(135deg,#5c1b32,#250d16)}.category-art:before{content:"";position:absolute;width:180px;height:230px;border:1px solid #e4c16d99;border-radius:90px 90px 12px 12px;transform:rotate(-8deg);box-shadow:0 0 0 9px #d4af6210,0 20px 50px #0006}.category-art:after{content:"";position:absolute;width:150px;height:195px;border:1px solid #f3dca488;border-radius:80px 80px 8px 8px;transform:rotate(8deg)}.category-symbol{position:relative;z-index:2;font:48px "Cormorant Garamond",serif;color:var(--gold2);text-shadow:0 4px 20px #0008}.category-info{padding:18px 20px 20px}.category-info h3,.template-info h3{font:500 27px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 7px}.category-info p{color:var(--muted);font-size:11px;margin:0 0 12px}.text-link{color:var(--gold2);font-size:12px;font-weight:600}
+.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.template-art{height:250px;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#8b5a30,#422016)}.template-art.blue{background:linear-gradient(135deg,#b4c9d5,#617b8d)}.template-art.pink{background:linear-gradient(135deg,#e6a9b8,#77374e)}.template-art.plum{background:linear-gradient(135deg,#71304e,#310f27)}.mini-invite{height:205px;width:125px;border-radius:8px;background:#f8efdf;color:#5b2b35;box-shadow:0 15px 30px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;border:4px double #c5a46a;font:italic 20px "Cormorant Garamond",serif}.mini-invite small{font:7px Montserrat;letter-spacing:1.5px;margin-bottom:12px}.mini-invite b{font:italic 24px "Cormorant Garamond",serif}.template-info{padding:16px 18px 19px}.template-info h3{font-size:25px}.template-info button{border:0;background:none;padding:0;color:var(--gold2);font-size:12px;font-weight:600}
+.breadcrumb{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:24px}.breadcrumb button{border:0;background:none;color:var(--gold2);padding:0}
+.editor-wrap{max-width:1500px;margin:auto;padding:28px;display:grid;grid-template-columns:380px 1fr;gap:22px}.panel,.preview-shell{background:#2b1019;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #13060b55}.panel h2{font:500 27px "Cormorant Garamond",serif;margin:0}.sub,.note{font-size:11px;color:var(--muted)}label{display:block;font-size:10px;font-weight:700;color:#d8bd92;margin:12px 0 5px;letter-spacing:.5px}input,textarea,select{width:100%;padding:10px 11px;border:1px solid #785365;border-radius:8px;background:#1e0b12;color:var(--cream);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4af621a}textarea{min-height:65px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.clientrow,.editor-actions{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.clientrow select{flex:1}.small-btn{border:1px solid var(--gold);border-radius:8px;padding:9px 12px;background:var(--gold);color:#27110d;font-size:11px;font-weight:700}.small-btn.secondary{background:transparent;color:var(--cream)}.small-btn.danger{border-color:#9b5b5b;color:#f1c6c0;background:transparent}
+.preview-shell{min-height:760px}.preview-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:14px}.invite{min-height:700px;position:relative;overflow:hidden;border-radius:12px;background:#f8efe4;color:#55303a;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;border:10px double #b68c50}.invite:before,.invite:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #c5a46a;border-radius:50%;opacity:.6}.invite:before{top:-170px;left:-130px}.invite:after{bottom:-170px;right:-130px}.inner{max-width:560px;position:relative;z-index:1}.invite .eyebrow{color:#9b7040}.names{font:clamp(42px,6vw,72px)/1.02 "Cormorant Garamond",serif;color:#5b263b;margin:22px 0}.amp{color:#b58a48}.rule{width:80px;height:1px;background:#b58a48;margin:22px auto}.invite p{color:#765d5e}.date{font:24px "Playfair Display",serif;color:#784454;margin:16px 0}.details{margin-top:26px;padding:16px;border:1px solid #d4c09e;font-size:12px;line-height:1.9}.photo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:none;margin:16px auto;border:4px solid white}.tem-scratch{background:linear-gradient(145deg,#f7e6c4,#fff9ec 48%,#ead5ad);border-color:#b58a48}.tem-floral{background:linear-gradient(145deg,#fff0f4,#fffafd 55%,#f4dce5);border-color:#d6a4b2}.tem-floral .names{color:#9c4e6d;font-style:italic}.tem-blue{background:linear-gradient(145deg,#e4eef3,#fffdf8);border-color:#8da9b7}.tem-blue .names{color:#46687b}.tem-plum{background:linear-gradient(145deg,#f6e7ef,#fff8fa);border-color:#87415e}.tem-plum .names{color:#71304e}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e9c879;color:#2b1019;padding:10px 16px;border-radius:30px;opacity:0;transition:.2s;z-index:40;pointer-events:none}
+footer{border-top:1px solid var(--line);padding:30px;text-align:center;color:var(--muted);font:italic 19px "Cormorant Garamond",serif}
+@media(max-width:950px){.hero{grid-template-columns:1fr;padding-top:65px}.hero-art{height:310px}.category-grid,.template-grid{grid-template-columns:repeat(2,1fr)}.editor-wrap{grid-template-columns:1fr;padding:14px}.preview-shell{order:1}.panel{order:2}}
+@media(max-width:600px){.topbar{height:65px}.brand{font-size:22px}.nav{gap:10px}.nav button{font-size:10px}.hero{padding:55px 22px 30px;min-height:auto}.hero-art{height:260px}.invite-card{height:230px;width:34%;font-size:17px}.invite-card.back{transform:translateX(-85px) rotate(-12deg)}.invite-card.mid{transform:translateX(0) rotate(-2deg)}.invite-card.front{transform:translateX(85px) rotate(10deg)}.category-grid,.template-grid{grid-template-columns:1fr}.category-art{height:190px}.section{padding:55px 18px}.editor-wrap{padding:10px}.invite{min-height:620px}.preview-shell{padding:10px}}
+</style>
+</head>
 <body>
-<header><div class="brand">Wedding <span>Invitation Studio</span></div><small>Client projects · Editable templates · Free static-site export</small></header>
-<main class="wrap">
-<section class="panel">
-<h2>Client workspace</h2><p class="sub">Create and manage a separate invitation for each couple.</p>
-<div class="clientrow"><select id="projectSelect" aria-label="Select client"></select><button class="secondary" id="newBtn">+ New</button></div>
-<label>Project / couple label</label><input id="projectLabel" placeholder="e.g. Rahul & Priya">
-<label>Invitation template</label><select id="template"><option value="green">Jasmine Green</option><option value="scratch">Golden Celebration</option><option value="floral">Floral Romance</option></select>
-<div class="grid2"><div><label>Partner 1</label><input id="name1" placeholder="Partner 1"></div><div><label>Partner 2</label><input id="name2" placeholder="Partner 2"></div></div>
-<label>Small heading</label><input id="eyebrow" value="Together with our families">
-<label>Invitation message</label><textarea id="message">request the pleasure of your company as we celebrate our wedding</textarea>
-<div class="grid2"><div><label>Date</label><input id="date" placeholder="Saturday, 14 November 2027"></div><div><label>Time</label><input id="time" placeholder="7:00 PM onwards"></div></div>
-<label>Venue name</label><input id="venue" placeholder="Gardenia Celebration Hall">
-<label>Venue address</label><textarea id="address" placeholder="Full venue address"></textarea>
-<label>Closing line</label><input id="closing" value="With love, our families">
-<label>Couple photo (optional)</label><input id="photo" type="file" accept="image/*">
-<div class="actions"><button id="saveBtn">Save project</button><button class="secondary" id="downloadBtn">Download client HTML</button><button class="secondary" id="previewBtn">Refresh preview</button><button class="danger" id="deleteBtn">Delete</button></div>
-<p class="note">Projects are saved in this browser on this device. Download each client's HTML and publish it as a separate free site (for example, on Cloudflare Pages or Netlify). This studio does not publish automatically.</p>
+<header class="topbar">
+  <a class="brand" href="#" onclick="goHome();return false">EPIC <span>INVITES</span></a>
+  <nav class="nav"><button onclick="goHome()">HOME</button><button onclick="showCategories()">COLLECTIONS</button><button onclick="openEditor()">CLIENT WORKSPACE</button></nav>
+</header>
+
+<section id="homePage" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">DIGITAL INVITATIONS · MADE PERSONAL</div>
+      <h1>Invitations that <em>unfold</em> as you scroll.</h1>
+      <p>A beautiful invitation for every celebration — thoughtfully designed, easy to personalise and shared as one special link.</p>
+      <div class="actions"><button class="btn" onclick="showCategories()">Explore collections</button><button class="btn ghost" onclick="openEditor()">Create your invite</button></div>
+    </div>
+    <div class="hero-art" aria-label="Layered invitation cards">
+      <div class="invite-card back"><div><small>THE CELEBRATION</small> A beautiful<br>beginning</div></div>
+      <div class="invite-card mid"><div><small>YOU ARE INVITED</small> With love<br>& joy</div></div>
+      <div class="invite-card front"><div><small>EPIC INVITES</small> Save the<br>date</div></div>
+    </div>
+  </div>
+  <section class="section" id="collections">
+    <div class="section-head"><div class="eyebrow">THE COLLECTION</div><h2 class="section-title">Find your <em>perfect</em> invitation</h2><div class="section-copy">Choose an occasion to explore its invitation collection.</div></div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
 </section>
-<section class="preview-shell">
-<div class="preview-top"><strong>Live invitation preview</strong><span>Updates as you edit</span></div>
-<div id="preview" class="invite tem-green"><div class="inner">
-<div class="eyebrow" data-field="eyebrow">Together with our families</div>
-<img id="previewPhoto" class="photo" alt="Couple">
-<div class="names"><span id="pName1">Partner 1</span><br><i class="amp">&</i><br><span id="pName2">Partner 2</span></div>
-<div class="rule"></div><p id="pMessage">request the pleasure of your company as we celebrate our wedding</p>
-<div class="date" id="pDate">Saturday, 14 November 2027</div><div id="pTime">7:00 PM onwards</div>
-<div class="details"><strong id="pVenue">Venue name</strong><br><span id="pAddress">Full venue address</span></div>
-<div class="rule"></div><p id="pClosing">With love, our families</p>
-</div></div>
-</section></main><div id="toast"></div>
+
+<section id="collectionPage" class="page">
+  <div class="section">
+    <div class="breadcrumb"><button onclick="goHome()">HOME</button><span> / </span><span>COLLECTION</span></div>
+    <div class="section-head"><div class="eyebrow" id="collectionEyebrow">THE COLLECTION</div><h2 class="section-title" id="collectionTitle">Wedding <em>collection</em></h2><div class="section-copy" id="collectionCopy"></div></div>
+    <div class="template-grid" id="templateGrid"></div>
+  </div>
+</section>
+
+<section id="editorPage" class="page">
+  <div class="editor-wrap">
+    <section class="panel">
+      <div class="breadcrumb"><button onclick="showCategories()">COLLECTIONS</button><span>/</span><span>EDITOR</span></div>
+      <h2>Client workspace</h2><p class="sub">Create and manage a separate invitation for each client.</p>
+      <div class="clientrow"><select id="projectSelect" aria-label="Select client"></select><button class="small-btn" id="newBtn">+ New</button></div>
+      <label>Project / client label</label><input id="projectLabel" placeholder="e.g. Rahul & Priya">
+      <label>Invitation template</label><select id="template"><option value="green">Royal Heritage</option><option value="scratch">Golden Celebration</option><option value="blue">Blue Serenity</option><option value="floral">Blossom</option><option value="plum">Forever</option></select>
+      <div class="grid2"><div><label>Person 1 / Name</label><input id="name1" placeholder="Name"></div><div><label>Person 2 / Name</label><input id="name2" placeholder="Name"></div></div>
+      <label>Small heading</label><input id="eyebrow" value="Together with our families">
+      <label>Invitation message</label><textarea id="message">request the pleasure of your company as we celebrate our special occasion</textarea>
+      <div class="grid2"><div><label>Date</label><input id="date" placeholder="Date"></div><div><label>Time</label><input id="time" placeholder="Time"></div></div>
+      <label>Venue name</label><input id="venue" placeholder="Venue name">
+      <label>Venue address</label><textarea id="address" placeholder="Full venue address"></textarea>
+      <label>Closing line</label><input id="closing" value="With love, our families">
+      <label>Photo (optional)</label><input id="photo" type="file" accept="image/*">
+      <div class="editor-actions"><button class="small-btn" id="saveBtn">Save project</button><button class="small-btn secondary" id="downloadBtn">Download client HTML</button><button class="small-btn secondary" id="previewBtn">Refresh preview</button><button class="small-btn danger" id="deleteBtn">Delete</button></div>
+      <p class="note">Projects are saved in this browser on this device. Download each client's HTML and publish it as a separate site. This studio does not publish automatically.</p>
+    </section>
+    <section class="preview-shell">
+      <div class="preview-top"><strong>LIVE INVITATION PREVIEW</strong><span>Updates as you edit</span></div>
+      <div id="preview" class="invite tem-green"><div class="inner">
+        <div class="eyebrow" id="pEyebrow">Together with our families</div><img id="previewPhoto" class="photo" alt="Event">
+        <div class="names"><span id="pName1">Your Name</span><br><i class="amp">&</i><br><span id="pName2">Guest Name</span></div>
+        <div class="rule"></div><p id="pMessage">request the pleasure of your company</p>
+        <div class="date" id="pDate">Date</div><div id="pTime">Time</div>
+        <div class="details"><strong id="pVenue">Venue name</strong><br><span id="pAddress">Full venue address</span></div>
+        <div class="rule"></div><p id="pClosing">With love</p>
+      </div></div>
+    </section>
+  </div>
+</section>
+<footer>EPIC INVITES · Make every celebration unforgettable</footer>
+<div id="toast"></div>
 <script>
+const categories=[
+ {id:'wedding',name:'Wedding',symbol:'W',desc:'A beautiful beginning, told in your own style.',templates:['Royal Heritage','Make a Wish','Blossom','Forever','Heritage Scroll']},
+ {id:'birthday',name:'Birthdays',symbol:'B',desc:'Make their special day feel truly unforgettable.',templates:['Golden Celebration','Pastel Wishes','Blossom Party']},
+ {id:'saree',name:'Saree Ceremony',symbol:'S',desc:'Celebrate a cherished tradition with elegance.',templates:['Royal Tradition','Blossom','Classic Gold']},
+ {id:'engagement',name:'Engagement',symbol:'E',desc:'The first chapter of a lifetime together.',templates:['Forever','Golden Promise','Blossom']},
+ {id:'naming',name:'Naming Ceremony',symbol:'N',desc:'A little name, a lifetime of love.',templates:['Little Heirloom','Blue Serenity','Blossom']},
+ {id:'housewarming',name:'Housewarming',symbol:'H',desc:'A warm welcome to a beautiful new beginning.',templates:['New Beginnings','Classic Gold','Royal Heritage']}
+];
+const categoryGrid=document.getElementById('categoryGrid');
+function artClass(i){return ['','blue','pink','plum'][i%4]}
+function drawCategories(){categoryGrid.innerHTML=categories.map(c=>`<article class="category-card" onclick="showCollection('${c.id}')"><div class="category-art"><div class="category-symbol">${c.symbol}</div></div><div class="category-info"><h3>${c.name}</h3><p>${c.desc}</p><span class="text-link">Explore collection&nbsp; →</span></div></article>`).join('')}
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function goHome(){page('homePage')}
+function showCategories(){page('homePage');setTimeout(()=>document.getElementById('collections').scrollIntoView({behavior:'smooth'}),80)}
+let selectedCategory='wedding';
+function showCollection(id){selectedCategory=id;const c=categories.find(x=>x.id===id);document.getElementById('collectionEyebrow').textContent=c.name.toUpperCase()+' · THE COLLECTION';document.getElementById('collectionTitle').innerHTML=`${c.name} <em>collection</em>`;document.getElementById('collectionCopy').textContent=c.desc;document.getElementById('templateGrid').innerHTML=c.templates.map((t,i)=>`<article class="template-card"><div class="template-art ${artClass(i)}"><div class="mini-invite"><small>YOU ARE INVITED</small><b>${t}</b><span style="font:9px Montserrat;margin-top:12px">A SPECIAL DAY</span></div></div><div class="template-info"><h3>${t}</h3><button onclick="chooseTemplate('${t}',${i})">View live demo&nbsp; →</button></div></article>`).join('');page('collectionPage')}
+function chooseTemplate(name,i){const map=['green','blue','floral','plum'];$('template').value=map[i%map.length];$('projectLabel').value=name+' · New project';$('eyebrow').value=selectedCategory==='wedding'?'Together with our families':'You are warmly invited';$('message').value='request the pleasure of your company as we celebrate this special occasion';render();page('editorPage')}
+function openEditor(){page('editorPage');render()}
 const $=id=>document.getElementById(id);
 const fields=['projectLabel','template','name1','name2','eyebrow','message','date','time','venue','address','closing'];
 let projects={},current='',photoData='';
-function defaults(){return {projectLabel:'New Couple',template:'green',name1:'Partner 1',name2:'Partner 2',eyebrow:'Together with our families',message:'request the pleasure of your company as we celebrate our wedding',date:'Saturday, 14 November 2027',time:'7:00 PM onwards',venue:'Venue name',address:'Full venue address',closing:'With love, our families',photoData:''}}
+function defaults(){return {projectLabel:'New Project',template:'green',name1:'Your Name',name2:'Guest Name',eyebrow:'Together with our families',message:'request the pleasure of your company as we celebrate our special occasion',date:'Date',time:'Time',venue:'Venue name',address:'Full venue address',closing:'With love, our families',photoData:''}}
 function readForm(){let o={};fields.forEach(k=>o[k]=$(k).value);o.photoData=photoData;return o}
 function writeForm(o){fields.forEach(k=>$(k).value=o[k]??'');photoData=o.photoData||'';render()}
 function toast(s){$('toast').textContent=s;$('toast').style.opacity=1;setTimeout(()=>$('toast').style.opacity=0,1800)}
-function render(){
-let d=readForm();$('preview').className='invite tem-'+d.template;
-$('pName1').textContent=d.name1||'Partner 1';$('pName2').textContent=d.name2||'Partner 2';
-$('preview').querySelector('[data-field=eyebrow]').textContent=d.eyebrow;
-$('pMessage').textContent=d.message;$('pDate').textContent=d.date;$('pTime').textContent=d.time;
-$('pVenue').textContent=d.venue;$('pAddress').textContent=d.address;$('pClosing').textContent=d.closing;
-$('previewPhoto').style.display=photoData?'block':'none';if(photoData)$('previewPhoto').src=photoData;
-}
+function render(){let d=readForm();$('preview').className='invite tem-'+d.template;$('pName1').textContent=d.name1||'Your Name';$('pName2').textContent=d.name2||'Guest Name';$('pEyebrow').textContent=d.eyebrow;$('pMessage').textContent=d.message;$('pDate').textContent=d.date;$('pTime').textContent=d.time;$('pVenue').textContent=d.venue;$('pAddress').textContent=d.address;$('pClosing').textContent=d.closing;$('previewPhoto').style.display=photoData?'block':'none';if(photoData)$('previewPhoto').src=photoData}
 function persist(){localStorage.setItem('weddingStudioProjects',JSON.stringify(projects));refreshList()}
 function refreshList(){let s=$('projectSelect');s.innerHTML='';Object.keys(projects).forEach(id=>{let op=document.createElement('option');op.value=id;op.textContent=projects[id].projectLabel||'Untitled';s.append(op)});if(current)s.value=current}
 function save(){if(!current)current='p'+Date.now();projects[current]=readForm();persist();toast('Project saved in this browser')}
 function load(id){current=id;writeForm(projects[id]||defaults());refreshList()}
-function newProject(){current='p'+Date.now();writeForm(defaults());$('projectLabel').value='New Couple';refreshList();$('projectSelect').value=current}
+function newProject(){current='p'+Date.now();writeForm(defaults());$('projectLabel').value='New Project';refreshList();$('projectSelect').value=current}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportHTML(d){
-const theme=d.template==='scratch'?'scratch':d.template==='floral'?'floral':'green';
-const photo=d.photoData?`<img class="photo" src="${d.photoData}" alt="Couple">`:'';
-const title=`${esc(d.name1)} & ${esc(d.name2)} — Wedding Invitation`;
-return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f1f2ef;color:#59675e;font:16px/1.65 Arial,sans-serif}.card{width:min(850px,94vw);min-height:100vh;margin:auto;padding:56px 22px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}.inner{width:min(590px,100%);position:relative;z-index:1;padding:32px 24px}.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase}.names{font-size:clamp(44px,8vw,78px);line-height:1.08;margin:25px 0}.amp{font-style:italic}.rule{width:90px;height:2px;margin:24px auto}.date{font:24px Georgia,serif;margin:18px}.details{margin-top:30px;font-size:14px;line-height:1.9}.photo{width:145px;height:145px;border-radius:50%;object-fit:cover;border:5px solid white;box-shadow:0 4px 18px #24352b20;margin:20px auto;display:block;animation:pop .8s ease both}
-.green{background:linear-gradient(150deg,#eaf1e8,#fffdf8 45%,#f1f5ed);border:12px double #9caf9b}.green .inner{border-top:1px solid #9caf9b;border-bottom:1px solid #9caf9b}.green .eyebrow{color:#52775b}.green .names{color:#365b45;text-shadow:0 2px white}.green .amp{color:#a58b50}.green .rule{background:#9caf78}.green .details{padding:18px;border:1px solid #c7d4c3;background:#ffffff80}
-.scratch{background:radial-gradient(circle at 50% 42%,#fffdf5 0 34%,transparent 35%),linear-gradient(135deg,#f7e6c4,#fff9ec 45%,#ead5ad);border:14px solid #b58a48;outline:2px solid #b58a48;outline-offset:-22px}.scratch .inner{border:1px solid #c6a46c;background:#fffaf0df;box-shadow:0 12px 35px #77501c18;padding:38px 28px}.scratch .eyebrow{color:#9c7135;letter-spacing:5px}.scratch .names{color:#805522;text-shadow:1px 1px white}.scratch .amp{color:#c39b55}.scratch .rule{background:linear-gradient(90deg,transparent,#b58a48,transparent);width:120px}.scratch .date{color:#805522}.scratch .details{border-top:1px solid #d8bd8d;border-bottom:1px solid #d8bd8d;padding:18px}
-.floral{background:radial-gradient(ellipse at 8% 8%,#f5cbd7 0 4%,transparent 24%),radial-gradient(ellipse at 92% 92%,#f3c8d5 0 5%,transparent 26%),linear-gradient(145deg,#fff0f4,#fffafd 48%,#f9e8ee);border:1px solid #e8b9c8}.floral .inner{background:#fff9fbd9;border-radius:48% 48% 12px 12px;border:1px solid #edc8d3;box-shadow:0 12px 35px #a65e7812}.floral .eyebrow{color:#b36b87;letter-spacing:3px}.floral .names{color:#a04f70;font-style:italic}.floral .amp{color:#c77d9a}.floral .rule{background:#d99bb0;width:100px}.floral .details{background:#fff0f4;padding:18px;border-radius:50px;color:#89566b}
-@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:no-preference){.green .inner{animation:rise .8s ease both}.scratch .inner{animation:reveal .9s ease both}.floral .inner{animation:petal 1s ease both}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes reveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@keyframes petal{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-</style></head><body><main class="card ${theme}"><div class="inner"><div class="eyebrow">${esc(d.eyebrow)}</div>${photo}<div class="names">${esc(d.name1)}<br><i class="amp">&</i><br>${esc(d.name2)}</div><div class="rule"></div><p>${esc(d.message)}</p><div class="date">${esc(d.date)}</div><div>${esc(d.time)}</div><div class="details"><strong>${esc(d.venue)}</strong><br>${esc(d.address).replace(/\n/g,'<br>')}</div><div class="rule"></div><p>${esc(d.closing)}</p></div></main></body></html>`;
-}
+function exportHTML(d){const theme=d.template||'green';const photo=d.photoData?`<img src="${d.photoData}" style="width:120px;height:120px;object-fit:cover;border-radius:50%;margin:15px auto;display:block">`:'';return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.name1)} — Invitation</title><style>*{box-sizing:border-box}body{margin:0;background:#3b0718;font-family:Georgia,serif;color:#5b263b}.card{min-height:100vh;display:grid;place-items:center;padding:25px}.inner{width:min(600px,100%);text-align:center;padding:45px 25px;background:#f8efe4;border:10px double #b68c50}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:10px Arial;color:#9b7040}.names{font-size:clamp(42px,8vw,72px);line-height:1.05;margin:25px 0}.amp{color:#b58a48}.rule{height:1px;width:80px;background:#b58a48;margin:22px auto}.date{font-size:23px;color:#784454;margin:18px}.details{border:1px solid #d4c09e;padding:16px;margin-top:25px;font:13px/1.8 Arial}.message{font:16px/1.6 Arial;color:#765d5e}</style><main class="card"><div class="inner"><div class="eyebrow">${esc(d.eyebrow)}</div>${photo}<div class="names">${esc(d.name1)}<br><i class="amp">&</i><br>${esc(d.name2)}</div><div class="rule"></div><p class="message">${esc(d.message)}</p><div class="date">${esc(d.date)}</div><div>${esc(d.time)}</div><div class="details"><b>${esc(d.venue)}</b><br>${esc(d.address).replace(/\\n/g,'<br>')}</div><div class="rule"></div><p>${esc(d.closing)}</p></div></main></html>`}
 fields.forEach(k=>$(k).addEventListener('input',render));
 $('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{photoData=r.result;render()};r.readAsDataURL(f)});
-$('saveBtn').onclick=save;$('previewBtn').onclick=()=>{render();toast('Preview refreshed')};
-$('newBtn').onclick=newProject;
-$('projectSelect').onchange=e=>{if(e.target.value)load(e.target.value)};
+$('saveBtn').onclick=save;$('previewBtn').onclick=()=>{render();toast('Preview refreshed')};$('newBtn').onclick=newProject;$('projectSelect').onchange=e=>{if(e.target.value)load(e.target.value)};
 $('deleteBtn').onclick=()=>{if(!current||!projects[current])return toast('No saved project selected');delete projects[current];current='';persist();newProject();toast('Project deleted')};
-$('downloadBtn').onclick=()=>{let d=readForm();let blob=new Blob([exportHTML(d)],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(d.projectLabel||'wedding-invitation').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();URL.revokeObjectURL(a.href);toast('Client HTML downloaded')};
+$('downloadBtn').onclick=()=>{let d=readForm();let blob=new Blob([exportHTML(d)],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(d.projectLabel||'invitation').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();URL.revokeObjectURL(a.href);toast('Client HTML downloaded')};
 try{projects=JSON.parse(localStorage.getItem('weddingStudioProjects')||'{}')}catch(e){projects={}}
 if(Object.keys(projects).length){refreshList();load(Object.keys(projects)[0])}else{newProject();render()}
-</script></body></html>
+drawCategories();
+</script>
+</body>
+</html>
